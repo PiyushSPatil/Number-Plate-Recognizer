@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Plate Recognition Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            margin-top: 30px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        img {
+            max-width: 90%;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        .result {
+            font-size: 24px;
+            color: green;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input {
+            margin-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .small-box {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px gray;
+        }
+
+        .small-box img {
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🚗 Number Plate Recognition Dashboard</h1>
+
+    <div class="container">
+
+        <!-- Upload Section -->
+        <div class="box">
+            <h2>Upload Vehicle Image</h2>
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <input type="file" name="image" required>
+                <br><br>
+                <button type="submit">Detect Plate</button>
+            </form>
+        </div>
+
+        <!-- Original Image -->
+        {% if original %}
+        <div class="box">
+            <h2>Original Image</h2>
+            <img src="{{ original }}">
+        </div>
+        {% endif %}
+
+        <!-- Processing Steps -->
+        {% if sobel %}
+        <div class="box">
+            <h2>Processing Steps</h2>
+            <div class="grid">
+
+                <div class="small-box">
+                    <h3>Sobel Edge</h3>
+                    <img src="{{ sobel }}">
+                </div>
+
+                <div class="small-box">
+                    <h3>Canny Edge</h3>
+                    <img src="{{ canny }}">
+                </div>
+
+                <div class="small-box">
+                    <h3>Threshold</h3>
+                    <img src="{{ threshold }}">
+                </div>
+
+                <div class="small-box">
+                    <h3>Region Growing</h3>
+                    <img src="{{ region }}">
+                </div>
+
+                <div class="small-box">
+                    <h3>Contours</h3>
+                    <img src="{{ contours }}">
+                </div>
+
+                <div class="small-box">
+                    <h3>Harris Corners</h3>
+                    <img src="{{ corners }}">
+                </div>
+
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Plate -->
+        {% if plate %}
+        <div class="box">
+            <h2>Detected Number Plate</h2>
+            <img src="{{ plate }}">
+        </div>
+        {% endif %}
+
+        <!-- Result -->
+        {% if text %}
+        <div class="box">
+            <h2>Recognized Number</h2>
+            <div class="result">{{ text }}</div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
